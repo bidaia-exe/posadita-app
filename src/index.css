@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+body { min-height: 100vh; color: #fff; font-family: Nunito, system-ui, sans-serif;
+  background: radial-gradient(circle at 50% 0%, #4c2a85, #1e1b4b 45%, #0f0c29); }
+.titulo { font-family: 'Baloo 2', Nunito, system-ui, sans-serif; font-weight: 800; }
+.letrero { color: #fff6e0; text-shadow: 0 3px 0 #e11d74, 0 6px 0 #7c2d8f, 0 12px 18px #0008; }
+
+/* Piezas de papel */
+.papel-crema, .boleto, .ficha { background: #fdf6e9; color: #1e1b4b; border-radius: 18px; box-shadow: 0 6px 0 #c9b8d9, 0 18px 30px #0007; }
+.boleto { padding: 24px 20px; }
+.ficha { padding: 10px 0; border-radius: 12px; box-shadow: 0 4px 0 #ff8a1f; }
+.corte { position: relative; margin: 18px -20px; border-top: 3px dashed #c9b8d9; }
+.corte::before, .corte::after { content: ''; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: #2a1f63; }
+.corte::before { left: -12px; } .corte::after { right: -12px; }
+
+.campo { display: block; width: 100%; margin-top: 6px; border: 2px solid #1e1b4b33; border-radius: 12px; background: #fff; color: #1e1b4b; padding: 12px 14px; font-size: 1rem; font-weight: 400; }
+.campo:focus { outline: 3px solid #22c7b8; border-color: #1e1b4b; }
+.opcion { border: 2px solid #1e1b4b33; border-radius: 14px; background: #fff; }
+.opcion[aria-pressed="true"] { border-color: #1e1b4b; background: #ffe29a; box-shadow: 0 4px 0 #1e1b4b; transform: translateY(-2px); }
+
+.boton { border: 2px solid #1e1b4b; border-radius: 999px; box-shadow: 0 5px 0 #1e1b4b; font-weight: 800; cursor: pointer; }
+.boton:active { transform: translateY(4px); box-shadow: 0 1px 0 #1e1b4b; }
+.boton-rosa { background: #e11d74; color: #fff; }
+.boton-ambar { background: #ffc43d; color: #1e1b4b; }
+.boton-turquesa { background: #22c7b8; color: #1e1b4b; }
+
+.ondea { transform-origin: 36px 0; animation: columpio 2.5s ease-in-out infinite alternate; }
+.foco { filter: drop-shadow(0 0 5px currentColor); animation: brilla 1.5s ease-in-out infinite alternate; }
+@keyframes brilla { to { opacity: .35 } }
+.columpio { transform-origin: 50% 0; animation: columpio 3s ease-in-out infinite alternate; }
+.golpe { transform-origin: 50% 0; animation: golpe .5s ease-in-out; }
+.aparece { animation: sube .6s ease-out both; }
+.cae { animation: sube .5s ease-out both; }
+@keyframes columpio { from { transform: rotate(-4deg) } to { transform: rotate(4deg) } }
+@keyframes golpe { 20% { transform: rotate(16deg) } 45% { transform: rotate(-13deg) } 70% { transform: rotate(8deg) } }
+@keyframes sube { from { opacity: 0; transform: translateY(20px) } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important } }
+
+.lluvia { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 10; }
+.lluvia i { position: absolute; left: 50%; top: 45%; animation: estalla 2.8s cubic-bezier(.3,.6,.6,1) both; }
+@keyframes estalla { 0% { transform: translate(0, 0) } 35% { transform: translate(var(--x), var(--y)) rotate(var(--g)) } 100% { transform: translate(var(--x), 70vh) rotate(var(--g)); opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .lluvia { display: none } }
