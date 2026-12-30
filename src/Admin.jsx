@@ -133,7 +133,22 @@ export default function Admin() {
 
   return (
     <main className={`mx-auto space-y-4 px-5 py-6 ${enPanel ? 'max-w-4xl' : 'max-w-md'}`}>
-      <h1 className="titulo text-3xl">Panel de la posada</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="titulo text-3xl text-[#fff6e0]">Panel de la posada</h1>
+        <div className="flex items-center gap-2 text-sm">
+          <a href="/" className="boton boton-turquesa px-3 py-1.5">← Invitación</a>
+          {enPanel && (
+            <>
+              <button type="button" onClick={cargar} className="boton boton-turquesa px-3 py-1.5">Actualizar</button>
+              {!DEMO && (
+                <button type="button" onClick={async () => { await salir(); setSesion(false); setLista([]) }} className="boton boton-ambar px-3 py-1.5">
+                  Salir
+                </button>
+              )}
+            </>
+          )}
+        </div>
+      </div>
       {error && <p role="alert" className="rounded-xl bg-red-500/30 p-3">{error}</p>}
       {aviso && <p role="status" className="rounded-xl bg-emerald-500/30 p-3">{aviso}</p>}
 
@@ -169,16 +184,12 @@ export default function Admin() {
                 {Object.entries(aportes).map(([k, n]) => <li key={k} className="flex justify-between"><span>{k}</span><b>{n}</b></li>)}
               </ul>
             )}
-            <div className="flex justify-between">
-              <button onClick={cargar} className="underline">Actualizar</button>
-              {!DEMO && <button onClick={async () => { await salir(); setSesion(false); setLista([]) }} className="underline">Salir</button>}
-            </div>
             {lista.map((d) => (
               <article key={d.id} className="papel-crema p-4">
                 <p className="titulo flex items-center gap-2 break-words text-xl"><Icono n={d.asiste ? 'si' : 'no'} />{d.nombre}<span className="sr-only">{d.asiste ? ' va' : ' no va'}</span></p>
                 {d.aporta && <p className="opacity-70">Lleva: {d.aporta}</p>}
                 {vistos[d.id] && (
-                  <div className="mt-2 break-words rounded-xl bg-indigo-950/5 p-3">
+                  <div className="mt-2 break-words rounded-xl bg-white/5 p-3">
                     <p>{vistos[d.id].mensaje}</p>
                     {vistos[d.id].cancion && <p className="flex items-center gap-2 font-bold"><Icono n="musica" />{vistos[d.id].cancion}</p>}
                     {vistos[d.id].enlace && <a href={vistos[d.id].enlace} target="_blank" rel="noreferrer" className="break-all underline">{vistos[d.id].enlace}</a>}
@@ -186,7 +197,7 @@ export default function Admin() {
                 )}
                 <div className="mt-3 flex justify-between">
                   <button onClick={() => mostrar(d.id)} className="boton boton-ambar px-4 py-2">{vistos[d.id] ? 'Ocultar mensaje' : 'Ver mensaje'}</button>
-                  <button onClick={() => borrar(d)} className="rounded-lg px-3 py-2 font-bold text-red-700">Borrar</button>
+                  <button onClick={() => borrar(d)} className="rounded-lg px-3 py-2 font-bold text-red-400 hover:text-red-300">Borrar</button>
                 </div>
               </article>
             ))}
@@ -201,7 +212,7 @@ export default function Admin() {
             ) : (
               <ul className="space-y-2">
                 {canciones.map((d) => (
-                  <li key={d.id} className="border-t border-indigo-950/10 pt-2 first:border-t-0 first:pt-0">
+                  <li key={d.id} className="border-t border-white/10 pt-2 first:border-t-0 first:pt-0">
                     <p className="font-bold break-words">{d.cancion?.trim() || 'Sin nombre'} <span className="text-sm font-normal opacity-60">· {d.nombre}</span></p>
                     {d.enlace?.trim() && <a href={d.enlace} target="_blank" rel="noreferrer" className="block break-all text-sm underline">{d.enlace}</a>}
                   </li>

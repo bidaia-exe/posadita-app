@@ -1,21 +1,94 @@
-// Íconos propios: trazo tinta y relleno plano, como recortes de papel.
-const T = '#1e1b4b'
+// Íconos unificados: line-art dorado con el mismo trazo y contenedor.
 const DIBUJOS = {
-  ponche: <><path d="M10 16h22v12a11 11 0 0 1-22 0z" fill="#d9603b"/><path d="M32 19h3a6 6 0 0 1 0 12h-4" fill="none"/><path d="M13 22h16" stroke="#ffd166"/><path d="M17 11c-3-3 3-5 0-8M25 11c-3-3 3-5 0-8" fill="none"/></>,
-  estrella: <path d="M22 3l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z" fill="#ffc43d"/>,
-  abrazo: <><circle cx="15" cy="11" r="6" fill="#22c7b8"/><circle cx="29" cy="11" r="6" fill="#ff4d8d"/><path d="M5 40V29c0-12 17-13 19-3v14z" fill="#22c7b8"/><path d="M39 40V29c0-12-17-13-19-3v3l9 5v6z" fill="#ff4d8d"/></>,
-  trebol: <><path d="M23 24c3 7 5 11 10 16" fill="none"/>{[0, 90, 180, 270].map((g) => <path key={g} transform={`rotate(${g} 22 21)`} d="M22 21C10 14 14 3 22 9c8-6 12 5 0 12z" fill="#63b84a"/>)}</>,
-  corazon: <><path d="M22 39C-6 22 9-2 22 12 35-2 50 22 22 39z" fill="#ff4d8d"/><path d="M11 15c1-4 4-5 6-4" fill="none" stroke="#fff"/></>,
-  cohete: <><path d="M22 3c10 8 10 19 6 28H16C12 22 12 11 22 3z" fill="#f4f1ff"/><circle cx="22" cy="16" r="4" fill="#3b82f6"/><path d="M16 23l-8 12 9-3M28 23l8 12-9-3" fill="#ff4d8d"/><path d="M18 33c0 4 2 6 4 9 2-3 4-5 4-9z" fill="#ffc43d"/></>,
-  lugar: <><path d="M22 41S8 27 8 17a14 14 0 0 1 28 0c0 10-14 24-14 24z" fill="#ff4d8d"/><circle cx="22" cy="17" r="5" fill="#fff"/></>,
-  musica: <><path d="M17 33V9l20-5v24" fill="none"/><ellipse cx="11" cy="34" rx="6" ry="5" fill="#8b5cf6"/><ellipse cx="31" cy="29" rx="6" ry="5" fill="#8b5cf6"/></>,
-  si: <><circle cx="22" cy="22" r="18" fill="#22c7b8"/><path d="M13 23l6 6 12-13" fill="none"/></>,
-  no: <><circle cx="22" cy="22" r="18" fill="#d8d2e8"/><path d="M15 15l14 14M29 15L15 29" fill="none"/></>,
+  ponche: (
+    <>
+      <path d="M5 10h11v5a5.5 5.5 0 0 1-11 0v-5Z" />
+      <path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16" />
+      <path d="M8 6.5c0-1 .8-1.5.8-2.5M12 6.5c0-1 .8-1.5.8-2.5" />
+    </>
+  ),
+  estrella: (
+    <path d="M12 3l2.6 5.6 6.2.8-4.5 4.3 1.1 6.1L12 16.8l-5.4 3 1.1-6.1L3.2 9.4l6.2-.8L12 3Z" />
+  ),
+  abrazo: (
+    <>
+      <circle cx="8.5" cy="7.5" r="2.5" />
+      <circle cx="15.5" cy="7.5" r="2.5" />
+      <path d="M4 19v-2.5a4 4 0 0 1 4-4h1.2l2.8 2.5 2.8-2.5H16a4 4 0 0 1 4 4V19" />
+    </>
+  ),
+  trebol: (
+    <>
+      <path d="M12 12.5c0 4 1 6.5 3.5 8.5" />
+      <path d="M12 12c-3.5 0-5.5-2.5-4-5s4.5-.5 4 2c-.5-2.5 2.5-4.5 4-2s-.5 5-4 5Z" />
+      <path d="M12 12c0 3.5-2.5 5.5-5 4s-.5-4.5 2-4c-2.5.5-4.5-2.5-2-4s5 .5 5 4Z" />
+      <path d="M12 12c0 3.5 2.5 5.5 5 4s.5-4.5-2-4c2.5.5 4.5-2.5 2-4s-5 .5-5 4Z" />
+    </>
+  ),
+  corazon: (
+    <path d="M12 20s-7.5-4.6-7.5-10a4.3 4.3 0 0 1 7.5-2.8A4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z" />
+  ),
+  cohete: (
+    <>
+      <path d="M12 3c3.5 2.8 4.5 7 3.2 11.5H8.8C7.5 10 8.5 5.8 12 3Z" />
+      <circle cx="12" cy="9.5" r="1.4" />
+      <path d="M8.8 12.5 5.5 16l3.3-.5M15.2 12.5l3.3 3.5-3.3-.5" />
+      <path d="M10.5 14.5c0 2 .6 3.5 1.5 5 .9-1.5 1.5-3 1.5-5" />
+    </>
+  ),
+  lugar: (
+    <>
+      <path d="M12 21s-6-5.5-6-10.5a6 6 0 1 1 12 0C18 15.5 12 21 12 21Z" />
+      <circle cx="12" cy="10.5" r="2" />
+    </>
+  ),
+  musica: (
+    <>
+      <path d="M9 17V6l10-2v11" />
+      <circle cx="6.5" cy="17.5" r="2.5" />
+      <circle cx="16.5" cy="15.5" r="2.5" />
+    </>
+  ),
+  si: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8.5 12.3 2.3 2.4 4.7-5" />
+    </>
+  ),
+  no: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m9.5 9.5 5 5M14.5 9.5l-5 5" />
+    </>
+  ),
+  check: <path d="m5 12.5 4.2 4.2L19 7" />,
+  mapa: (
+    <>
+      <path d="M14 5h5v5" />
+      <path d="M10 14 19 5" />
+      <path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" />
+    </>
+  ),
+  whatsapp: (
+    <>
+      <path d="M4.5 19.5 6 15.2A7.5 7.5 0 1 1 8.8 18L4.5 19.5Z" />
+      <path d="M9.5 9.5c.3 1.7 2.3 3.7 4 4l1.2-.8 1.5.8c-.3 1.1-1.3 1.7-2.4 1.5-2.7-.5-5.3-3.1-5.8-5.8-.2-1.1.4-2.1 1.5-2.4l.8 1.5-.8 1.2Z" />
+    </>
+  ),
 }
 
-export default function Icono({ n, className = 'h-6 w-6' }) {
+export default function Icono({ n, className = 'h-5 w-5' }) {
   return (
-    <svg viewBox="0 0 44 44" aria-hidden="true" className={`inline-block shrink-0 ${className}`} stroke={T} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={`inline-block shrink-0 text-[#e8c87a] ${className}`}
+    >
       {DIBUJOS[n]}
     </svg>
   )
