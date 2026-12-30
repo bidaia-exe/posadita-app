@@ -78,6 +78,16 @@ export default function App() {
             <Icono n="lugar" className="h-9 w-9" />
             <p className="text-lg font-bold">{FIESTA.lugar}</p>
             <p className="opacity-70">{FIESTA.direccion}</p>
+            {FIESTA.mapaEmbed && (
+              <iframe
+                src={FIESTA.mapaEmbed}
+                title="Mapa del lugar"
+                className="mt-4 h-56 w-full rounded-xl border-0"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            )}
             {FIESTA.mapa && <a href={FIESTA.mapa} target="_blank" rel="noreferrer" className="boton boton-turquesa mt-3 inline-block px-6 py-2">Ver mapa</a>}
           </section>
           {!yaEsHora && <Cuenta ahora={ahora} />}
