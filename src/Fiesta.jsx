@@ -73,9 +73,9 @@ export default function Fiesta({ cargar = abrirPinata, alVolver }) {
   return (
     <main className="mx-auto flex min-h-screen max-w-5xl flex-col px-5 pb-8">
       {alVolver && (
-        <div className="flex items-center justify-between pt-3 text-sm">
-          <button type="button" onClick={alVolver} className="underline opacity-70 hover:opacity-100">← Volver al panel</button>
-          <button type="button" onClick={pantallaCompleta} className="underline opacity-70 hover:opacity-100">
+        <div className="flex items-center justify-between gap-2 pt-4 text-sm">
+          <button type="button" onClick={alVolver} className="boton boton-turquesa px-3.5 py-1.5">← Volver al panel</button>
+          <button type="button" onClick={pantallaCompleta} className="boton boton-ambar px-3.5 py-1.5">
             {completa ? 'Salir de pantalla completa' : 'Pantalla completa'}
           </button>
         </div>
