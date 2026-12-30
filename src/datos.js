@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 
 const url = import.meta.env.VITE_SUPABASE_URL
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY
+const key = import.meta.env.VITE_SUPABASE_ANON_KEY || import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 
 // Sin llaves de Supabase la app corre en modo demo (solo en este navegador).
 export const DEMO = !url || !key
@@ -43,6 +43,13 @@ export async function abrirPinata() {
   return data
 }
 
+export async function proyectarPinata() {
+  if (DEMO) return leerDemo()
+  const { data, error } = await db.rpc('proyectar_pinata')
+  if (error) throw error
+  return data
+}
+
 export async function liberar(valor) {
   if (DEMO) return localStorage.setItem(CLAVE + '-liberada', valor ? '1' : '0')
   const { error } = await db.rpc('liberar', { valor })
@@ -62,12 +69,30 @@ export async function haySesion() {
 
 export const salir = () => db?.auth.signOut()
 
+export async function recuperarClave(email) {
+  const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/admin` })
+  if (error) throw error
+}
+
+export async function cambiarClave(password) {
+  const { error } = await db.auth.updateUser({ password })
+  if (error) throw error
+}
+
+export function alRecuperar(cb) {
+  if (DEMO) return () => {}
+  const { data } = db.auth.onAuthStateChange((evento) => {
+    if (evento === 'PASSWORD_RECOVERY') cb()
+  })
+  return () => data.subscription.unsubscribe()
+}
+
 export async function listarDulces() {
   if (DEMO) return leerDemo().map((d, i) => ({ ...d, id: i })).reverse()
   const { data: admin, error: fallo } = await db.rpc('es_admin')
   if (fallo) throw fallo
   if (!admin) throw new Error('sin-permiso')
-  const { data, error } = await db.from('dulces').select('id, creado, nombre, asiste, aporta').order('creado', { ascending: false })
+  const { data, error } = await db.from('dulces').select('id, creado, nombre, asiste, aporta, cancion, enlace').order('creado', { ascending: false })
   if (error) throw error
   return data
 }

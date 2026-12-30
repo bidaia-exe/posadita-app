@@ -21,20 +21,32 @@ function Lluvia() {
   return <div className="lluvia" aria-hidden="true">{piezas.map((s, i) => <i key={i} style={s} />)}</div>
 }
 
-export default function Fiesta() {
+export default function Fiesta({ cargar = abrirPinata, alVolver }) {
   const [golpes, setGolpes] = useState(0)
   const [sacude, setSacude] = useState(false)
   const [lista, setLista] = useState(null)
   const [paso, setPaso] = useState(0)
   const [error, setError] = useState('')
+  const [completa, setCompleta] = useState(false)
 
   async function abrir() {
     setError('')
     try {
-      setLista(await abrirPinata())
+      setLista(await cargar())
     } catch {
       setError('No se pudo abrir la piñata.')
     }
+  }
+
+  useEffect(() => {
+    const cambio = () => setCompleta(Boolean(document.fullscreenElement))
+    document.addEventListener('fullscreenchange', cambio)
+    return () => document.removeEventListener('fullscreenchange', cambio)
+  }, [])
+
+  function pantallaCompleta() {
+    if (document.fullscreenElement) document.exitFullscreen?.()
+    else document.documentElement.requestFullscreen?.()
   }
 
   function golpear() {
@@ -60,6 +72,14 @@ export default function Fiesta() {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-5xl flex-col px-5 pb-8">
+      {alVolver && (
+        <div className="flex items-center justify-between pt-3 text-sm">
+          <button type="button" onClick={alVolver} className="underline opacity-70 hover:opacity-100">← Volver al panel</button>
+          <button type="button" onClick={pantallaCompleta} className="underline opacity-70 hover:opacity-100">
+            {completa ? 'Salir de pantalla completa' : 'Pantalla completa'}
+          </button>
+        </div>
+      )}
       <div className="mx-auto w-full max-w-xl"><PapelPicado /><Focos /></div>
 
       <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
